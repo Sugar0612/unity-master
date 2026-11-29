@@ -1,0 +1,42 @@
+1.A2-R:
+==重载比的是：UnityEngine.Object重载了==，比较的是native指针，不是托管引用。?. 还能查是因为navtive这一帧还活着。
+
+2. A4-R：
+enable = false时，OnGUI还是可以继续显示的，SetActive(false) 后 GetComponent 还能拿到组件吗？是可以的。因为：GetComponent 是读组件表，所以可以正常拿到组件。
+
+3. A5-R：
+用LateUpdate是因为，LateUpdate是最后一个执行的Update，如果放在Update很可能取到移动前的就位置，LateUpdate保证所有的Update完成后跑，永远是最新的位置。
+
+4. B2-R：
+答案应该是true/t/true
+原因是因为Destroy后，立刻去 == null，因为Destory是帧末销毁，所以这一帧他还是存活。
+
+5. B3-R:
+UIGlowEffect.cs这个文件没找到。
+
+6: B4-R:
+如果有两个两个 -32000 ，那就把另外一个改成-31000，不然的话实例化顺序会变成一个不稳定因素。
+
+7.    public sealed class Handle
+    {
+        internal IEnumerator routine;
+
+        internal Handle waitingHandle;
+
+        internal CoroutineDriver owner;
+
+        internal bool isRunning;
+
+        internal bool isCompleted;
+
+        //internal bool waitingNextFrame;
+
+        internal float waitUntil;
+
+        internal Handle(CoroutineDriver _owner, IEnumerator _routine)
+        {
+            routine = _routine;
+            owner = _owner;
+            isRunning = true;
+        }
+    }
