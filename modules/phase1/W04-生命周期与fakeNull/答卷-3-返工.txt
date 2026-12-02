@@ -1,0 +1,40 @@
+B2-R:
+预测：应该是False/t/False
+实际结果：
+
+False
+UnityEngine.Debug:Log (object)
+TestScript4:Start () (at Assets/Scripts/W04/TestScript4.cs:12)
+
+t
+UnityEngine.Debug:Log (object)
+TestScript4:Start () (at Assets/Scripts/W04/TestScript4.cs:13)
+
+False
+UnityEngine.Debug:Log (object)
+TestScript4:Start () (at Assets/Scripts/W04/TestScript4.cs:14)
+
+B3-R:
+我选择了A：UIGlowEffect，然后挂载成功。截图放到了目录中。
+
+3.    public sealed class Handle
+    {
+        internal IEnumerator routine;
+
+        internal Handle waitingHandle;
+
+        internal CoroutineDriver owner;
+
+        internal bool isRunning;
+
+        internal bool isCompleted;
+
+        internal float waitUntil;
+
+        internal Handle(CoroutineDriver _owner, IEnumerator _routine)
+        {
+            routine = _routine;
+            owner = _owner;
+            isRunning = true;
+        }
+    }
